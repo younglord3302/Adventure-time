@@ -1,0 +1,1228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Alex Morgan · Full Stack Developer</title>
+  <meta name="description" content="Stunning full stack developer portfolio for Alex Morgan. Showcasing product-led engineering, scalable systems, and human-centered experiences." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      color-scheme: dark light;
+      --bg: #05060f;
+      --bg-soft: rgba(9, 11, 34, 0.85);
+      --primary: #7c3aed;
+      --primary-soft: rgba(124, 58, 237, 0.18);
+      --accent: #f97316;
+      --text: #f8fafc;
+      --text-muted: rgba(248, 250, 252, 0.72);
+      --card-bg: rgba(15, 17, 38, 0.8);
+      --border: rgba(124, 58, 237, 0.25);
+      --shadow-xl: 0 30px 60px rgba(8, 9, 20, 0.55);
+      --shadow-soft: 0 20px 40px rgba(124, 58, 237, 0.2);
+      --max-width: min(1200px, 92vw);
+      --nav-height: 84px;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Manrope", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: radial-gradient(circle at 20% 72%, rgba(124, 58, 237, 0.28), transparent 62%),
+        radial-gradient(circle at 80% 18%, rgba(249, 115, 22, 0.2), transparent 55%),
+        linear-gradient(145deg, #040414, #090a1f 48%, #05060f 100%);
+      color: var(--text);
+      min-height: 100vh;
+    }
+
+    ::selection {
+      background: rgba(124, 58, 237, 0.4);
+      color: var(--text);
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      backdrop-filter: blur(16px);
+      background: rgba(5, 6, 15, 0.65);
+      border-bottom: 1px solid rgba(124, 58, 237, 0.08);
+    }
+
+    nav {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      height: var(--nav-height);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 clamp(1rem, 3vw, 2.5rem);
+    }
+
+    .brand {
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      font-size: 1.1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .brand span {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 2.4rem;
+      height: 2.4rem;
+      border-radius: 20px;
+      background: linear-gradient(135deg, rgba(124, 58, 237, 0.9), rgba(249, 115, 22, 0.8));
+      color: white;
+      font-size: 0.95rem;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 1.6rem;
+      font-weight: 600;
+      font-size: 0.92rem;
+    }
+
+    .nav-links a {
+      color: var(--text-muted);
+      position: relative;
+    }
+
+    .nav-links a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -6px;
+      width: 100%;
+      height: 2px;
+      transform: scaleX(0);
+      transform-origin: right;
+      background: linear-gradient(135deg, rgba(249, 115, 22, 0.9), rgba(124, 58, 237, 0.9));
+      transition: transform 0.3s ease;
+    }
+
+    .nav-links a:hover,
+    .nav-links a:focus-visible {
+      color: var(--text);
+    }
+
+    .nav-links a:hover::after,
+    .nav-links a:focus-visible::after {
+      transform: scaleX(1);
+      transform-origin: left;
+    }
+
+    .pill {
+      padding: 0.68rem 1.3rem;
+      background: var(--primary-soft);
+      border-radius: 999px;
+      color: var(--text);
+      font-weight: 700;
+      border: 1px solid var(--border);
+      transition: transform 0.3s ease, box-shadow 0.3s ease, background 0.3s ease;
+    }
+
+    .pill:hover,
+    .pill:focus-visible {
+      transform: translateY(-4px);
+      background: rgba(124, 58, 237, 0.3);
+      box-shadow: var(--shadow-soft);
+    }
+
+    main {
+      display: flex;
+      flex-direction: column;
+      gap: clamp(4rem, 6vw, 7rem);
+      padding: clamp(1.5rem, 3vw, 3rem) clamp(1rem, 4vw, 3rem) 4rem;
+    }
+
+    section {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      position: relative;
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: clamp(2rem, 4vw, 4rem);
+      align-items: center;
+      padding: clamp(2rem, 4vw, 3.8rem);
+      background: linear-gradient(155deg, rgba(13, 12, 29, 0.95) 30%, rgba(46, 33, 107, 0.72) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.04);
+      border-radius: clamp(1.8rem, 3vw, 2.6rem);
+      box-shadow: 0 25px 70px rgba(6, 7, 17, 0.6);
+      overflow: hidden;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 70% 10%, rgba(124, 58, 237, 0.25), transparent 50%);
+      z-index: 0;
+    }
+
+    .hero-text,
+    .hero-visual {
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-overline {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      padding: 0.48rem 0.9rem;
+      border-radius: 999px;
+      background: rgba(15, 17, 38, 0.62);
+      border: 1px solid rgba(124, 58, 237, 0.22);
+      font-weight: 600;
+      font-size: 0.85rem;
+      color: rgba(248, 250, 252, 0.84);
+      margin-bottom: 1.2rem;
+    }
+
+    .hero-overline svg {
+      width: 20px;
+      height: 20px;
+      color: var(--accent);
+    }
+
+    h1 {
+      font-size: clamp(2.6rem, 5vw, 3.8rem);
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+      margin: 0 0 1.2rem;
+    }
+
+    .hero h1 span {
+      background: linear-gradient(120deg, #c084fc, #f97316 65%, #facc15 110%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .hero p {
+      margin: 0 0 1.8rem;
+      color: var(--text-muted);
+      font-size: 1.05rem;
+      line-height: 1.6;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .hero-actions .primary {
+      padding: 0.8rem 1.6rem;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #7c3aed, #f97316);
+      border: 0;
+      color: white;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .hero-actions .primary:hover,
+    .hero-actions .primary:focus-visible {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .hero-visual {
+      position: relative;
+      display: grid;
+      place-items: center;
+    }
+
+    .orbit {
+      width: clamp(240px, 45vw, 320px);
+      aspect-ratio: 1 / 1;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.1), transparent 65%);
+      border: 1px solid rgba(124, 58, 237, 0.35);
+      position: relative;
+      box-shadow: inset 0 0 50px rgba(124, 58, 237, 0.15), var(--shadow-xl);
+      overflow: hidden;
+      backdrop-filter: blur(12px);
+    }
+
+    .orbit::before,
+    .orbit::after {
+      content: "";
+      position: absolute;
+      border-radius: 50%;
+      border: 1px solid rgba(124, 58, 237, 0.3);
+      inset: 14%;
+      animation: pulse 8s infinite ease-in-out;
+    }
+
+    .orbit::after {
+      inset: 28%;
+      animation-delay: -4s;
+    }
+
+    .code-card {
+      position: absolute;
+      inset: 18%;
+      border-radius: 1.2rem;
+      background: rgba(15, 17, 38, 0.85);
+      padding: 1.3rem 1.5rem;
+      display: grid;
+      gap: 0.75rem;
+      border: 1px solid rgba(124, 58, 237, 0.2);
+      box-shadow: var(--shadow-xl);
+      animation: float 7s infinite ease-in-out;
+    }
+
+    .code-card .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.7rem;
+      color: rgba(235, 240, 255, 0.6);
+    }
+
+    .traffic {
+      display: flex;
+      gap: 0.4rem;
+    }
+
+    .traffic span {
+      display: inline-flex;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.18);
+    }
+
+    .snippet-line {
+      display: block;
+      font-family: "Fira Code", "Menlo", "SFMono-Regular", monospace;
+      font-size: 0.75rem;
+      color: rgba(203, 213, 225, 0.95);
+      line-height: 1.4;
+      white-space: pre;
+    }
+
+    .badges {
+      display: grid;
+      gap: 0.75rem;
+      margin-top: 2rem;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      padding: 0.6rem 1.1rem;
+      border-radius: 999px;
+      background: rgba(124, 58, 237, 0.15);
+      border: 1px solid rgba(124, 58, 237, 0.3);
+      color: rgba(248, 250, 252, 0.88);
+      font-weight: 600;
+      font-size: 0.85rem;
+      width: fit-content;
+    }
+
+    .badge svg {
+      width: 18px;
+      height: 18px;
+      color: var(--accent);
+    }
+
+    .section-title {
+      font-size: clamp(2rem, 4vw, 2.8rem);
+      margin: 0 0 1.4rem;
+      letter-spacing: -0.03em;
+    }
+
+    .section-lead {
+      color: var(--text-muted);
+      font-size: 1.05rem;
+      margin-bottom: 2.6rem;
+      max-width: 62ch;
+    }
+
+    .elevated {
+      background: var(--card-bg);
+      border-radius: clamp(1.5rem, 3vw, 2.2rem);
+      border: 1px solid rgba(255, 255, 255, 0.04);
+      padding: clamp(1.8rem, 3vw, 2.6rem);
+      box-shadow: var(--shadow-xl);
+      backdrop-filter: blur(18px);
+    }
+
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 1.4rem;
+    }
+
+    .skill-card {
+      display: grid;
+      gap: 1rem;
+      padding: 1.4rem 1.6rem;
+      border-radius: 1.4rem;
+      background: rgba(13, 16, 33, 0.72);
+      border: 1px solid rgba(124, 58, 237, 0.18);
+      transition: transform 0.35s ease, border 0.35s ease;
+    }
+
+    .skill-card:hover {
+      transform: translateY(-6px);
+      border-color: rgba(249, 115, 22, 0.4);
+    }
+
+    .skill-card h3 {
+      margin: 0;
+      font-size: 1.1rem;
+    }
+
+    .pill-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      color: rgba(248, 250, 252, 0.78);
+      font-size: 0.85rem;
+    }
+
+    .pill-list span {
+      padding: 0.32rem 0.8rem;
+      border-radius: 999px;
+      background: rgba(124, 58, 237, 0.18);
+      border: 1px solid rgba(124, 58, 237, 0.24);
+    }
+
+    .experience-timeline {
+      position: relative;
+      padding: 0 0 0 1.5rem;
+      border-left: 1px solid rgba(124, 58, 237, 0.4);
+      display: grid;
+      gap: 2.4rem;
+      margin-left: 1rem;
+    }
+
+    .experience-card {
+      position: relative;
+      padding-left: 1.2rem;
+    }
+
+    .experience-card::before {
+      content: "";
+      position: absolute;
+      left: -2.1rem;
+      top: 12px;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #f97316, #c084fc);
+      border: 2px solid rgba(15, 17, 38, 0.9);
+      box-shadow: 0 0 0 4px rgba(124, 58, 237, 0.1);
+    }
+
+    .experience-card h3 {
+      margin: 0;
+      font-size: 1.1rem;
+    }
+
+    .experience-card p {
+      margin: 0.3rem 0 0.8rem;
+      color: rgba(248, 250, 252, 0.68);
+      font-size: 0.9rem;
+    }
+
+    .experience-card ul {
+      margin: 0;
+      padding-left: 1.1rem;
+      color: rgba(248, 250, 252, 0.78);
+      font-size: 0.92rem;
+      display: grid;
+      gap: 0.5rem;
+    }
+
+    .project-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.8rem;
+    }
+
+    .project-card {
+      display: grid;
+      gap: 1rem;
+      padding: 1.6rem;
+      border-radius: 1.6rem;
+      background: rgba(13, 16, 33, 0.75);
+      border: 1px solid rgba(124, 58, 237, 0.25);
+      box-shadow: var(--shadow-xl);
+      transform: translateY(0);
+      transition: transform 0.35s ease, border 0.35s ease;
+    }
+
+    .project-card:hover {
+      transform: translateY(-8px);
+      border-color: rgba(249, 115, 22, 0.5);
+    }
+
+    .project-card h3 {
+      margin: 0;
+      font-size: 1.2rem;
+    }
+
+    .project-meta {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-size: 0.85rem;
+      color: rgba(248, 250, 252, 0.65);
+    }
+
+    .project-links {
+      display: flex;
+      gap: 0.8rem;
+    }
+
+    .project-links a {
+      font-weight: 600;
+      font-size: 0.85rem;
+      color: rgba(248, 250, 252, 0.82);
+      padding: 0.5rem 0.9rem;
+      border-radius: 999px;
+      background: rgba(124, 58, 237, 0.2);
+      border: 1px solid rgba(124, 58, 237, 0.3);
+      transition: transform 0.3s ease, border 0.3s ease;
+    }
+
+    .project-links a:hover {
+      transform: translateY(-3px);
+      border-color: rgba(249, 115, 22, 0.5);
+    }
+
+    .testimonials {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.6rem;
+    }
+
+    .quote-card {
+      background: rgba(15, 17, 38, 0.78);
+      border-radius: 1.6rem;
+      padding: 1.6rem;
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .quote-card::before {
+      content: "";
+      position: absolute;
+      top: -30%;
+      right: -15%;
+      width: 200px;
+      height: 200px;
+      border-radius: 50%;
+      background: rgba(124, 58, 237, 0.2);
+      filter: blur(30px);
+    }
+
+    .quote-card p {
+      font-size: 0.98rem;
+      line-height: 1.7;
+      margin-bottom: 1.4rem;
+      color: rgba(248, 250, 252, 0.82);
+    }
+
+    .cite {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.85rem;
+      color: rgba(248, 250, 252, 0.66);
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2.2rem;
+      align-items: stretch;
+    }
+
+    form {
+      display: grid;
+      gap: 1rem;
+    }
+
+    label {
+      font-weight: 600;
+      font-size: 0.9rem;
+      color: rgba(248, 250, 252, 0.78);
+    }
+
+    input,
+    textarea {
+      width: 100%;
+      padding: 0.85rem 1rem;
+      border-radius: 1rem;
+      border: 1px solid rgba(124, 58, 237, 0.3);
+      background: rgba(13, 16, 33, 0.72);
+      color: var(--text);
+      font-size: 0.96rem;
+      transition: border 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    input:focus-visible,
+    textarea:focus-visible {
+      outline: none;
+      border-color: rgba(249, 115, 22, 0.45);
+      box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.2);
+    }
+
+    textarea {
+      min-height: 150px;
+      resize: vertical;
+    }
+
+    button[type="submit"] {
+      padding: 0.9rem 1.4rem;
+      border-radius: 999px;
+      border: none;
+      background: linear-gradient(135deg, #7c3aed, #f97316);
+      color: white;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    button[type="submit"]:hover,
+    button[type="submit"]:focus-visible {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .contact-card {
+      display: grid;
+      gap: 1.2rem;
+      padding: 1.6rem;
+      border-radius: 1.6rem;
+      border: 1px solid rgba(124, 58, 237, 0.26);
+      background: rgba(15, 17, 38, 0.82);
+      box-shadow: var(--shadow-xl);
+    }
+
+    .contact-card h3 {
+      margin: 0;
+      font-size: 1.2rem;
+    }
+
+    .contact-links {
+      display: grid;
+      gap: 0.8rem;
+    }
+
+    .contact-links a {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.8rem;
+      padding: 0.7rem 1rem;
+      border-radius: 1rem;
+      background: rgba(124, 58, 237, 0.18);
+      border: 1px solid rgba(124, 58, 237, 0.24);
+      color: rgba(248, 250, 252, 0.85);
+      font-weight: 600;
+      transition: transform 0.3s ease, border 0.3s ease;
+    }
+
+    .contact-links a:hover {
+      transform: translateY(-4px);
+      border-color: rgba(249, 115, 22, 0.45);
+    }
+
+    footer {
+      max-width: var(--max-width);
+      margin: 2rem auto 3rem;
+      padding: 1.5rem clamp(1rem, 4vw, 3rem);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 1rem;
+      color: rgba(248, 250, 252, 0.62);
+      font-size: 0.85rem;
+    }
+
+    .socials {
+      display: flex;
+      gap: 0.9rem;
+    }
+
+    .socials a {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: rgba(124, 58, 237, 0.2);
+      border: 1px solid rgba(124, 58, 237, 0.3);
+      transition: transform 0.3s ease, border 0.3s ease;
+    }
+
+    .socials a:hover {
+      transform: translateY(-4px);
+      border-color: rgba(249, 115, 22, 0.5);
+    }
+
+    @keyframes float {
+      0%,
+      100% {
+        transform: translateY(-4px);
+      }
+      50% {
+        transform: translateY(8px);
+      }
+    }
+
+    @keyframes pulse {
+      0%,
+      100% {
+        transform: scale(1);
+        opacity: 0.65;
+      }
+      50% {
+        transform: scale(1.1);
+        opacity: 0.3;
+      }
+    }
+
+    .scroll-cue {
+      position: absolute;
+      left: 50%;
+      bottom: -40px;
+      transform: translateX(-50%);
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.4rem;
+      color: rgba(248, 250, 252, 0.5);
+      font-size: 0.75rem;
+    }
+
+    .scroll-cue span {
+      display: inline-flex;
+      width: 26px;
+      height: 42px;
+      border-radius: 999px;
+      border: 1px solid rgba(248, 250, 252, 0.28);
+      position: relative;
+    }
+
+    .scroll-cue span::after {
+      content: "";
+      position: absolute;
+      left: 50%;
+      top: 8px;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: rgba(248, 250, 252, 0.8);
+      transform: translateX(-50%);
+      animation: scroll 2.2s infinite ease-in-out;
+    }
+
+    @keyframes scroll {
+      0% {
+        transform: translate(-50%, 0);
+        opacity: 0.8;
+      }
+      45% {
+        transform: translate(-50%, 16px);
+        opacity: 0.2;
+      }
+      60%,
+      100% {
+        transform: translate(-50%, 0);
+        opacity: 0.8;
+      }
+    }
+
+    .accent-glow {
+      position: absolute;
+      width: min(360px, 40vw);
+      height: min(360px, 40vw);
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(124, 58, 237, 0.25), transparent 70%);
+      filter: blur(40px);
+      z-index: -1;
+    }
+
+    .glow-1 {
+      top: -120px;
+      left: -80px;
+    }
+
+    .glow-2 {
+      bottom: -140px;
+      right: -100px;
+      background: radial-gradient(circle, rgba(249, 115, 22, 0.2), transparent 70%);
+    }
+
+    .metrics {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 1.5rem;
+      margin-top: 2.2rem;
+    }
+
+    .metric {
+      padding: 1.2rem 1.4rem;
+      border-radius: 1.4rem;
+      border: 1px solid rgba(124, 58, 237, 0.2);
+      background: rgba(15, 17, 38, 0.72);
+      display: grid;
+      gap: 0.4rem;
+    }
+
+    .metric strong {
+      font-size: 1.6rem;
+      font-weight: 800;
+    }
+
+    .metric span {
+      color: rgba(248, 250, 252, 0.72);
+      font-size: 0.85rem;
+    }
+
+    .tagline {
+      font-size: 1rem;
+      color: rgba(248, 250, 252, 0.6);
+      max-width: 50ch;
+    }
+
+    @media (max-width: 900px) {
+      header {
+        position: relative;
+      }
+
+      .nav-links {
+        display: none;
+      }
+
+      .hero {
+        text-align: center;
+      }
+
+      .hero-actions {
+        justify-content: center;
+      }
+
+      .experience-timeline {
+        margin-left: 0;
+        padding-left: 1rem;
+      }
+
+      .experience-card::before {
+        left: -1.8rem;
+      }
+    }
+
+    @media (max-width: 620px) {
+      .hero {
+        padding: 2.4rem 1.5rem 2.8rem;
+      }
+
+      .metrics {
+        grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+        gap: 1rem;
+      }
+
+      .project-grid {
+        grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        animation-duration: 0.001ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.001ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <nav>
+      <div class="brand"><span>AM</span>Alex Morgan</div>
+      <div class="nav-links" aria-label="Primary navigation">
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#experience">Experience</a>
+        <a href="#contact">Contact</a>
+      </div>
+      <a class="pill" href="mailto:alex@craftedapps.dev">Let’s Collaborate</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="top">
+      <div class="accent-glow glow-1" aria-hidden="true"></div>
+      <div class="accent-glow glow-2" aria-hidden="true"></div>
+      <div class="hero-text">
+        <div class="hero-overline">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M19.5 13.5L12 21l-7.5-7.5m15-3L12 3 4.5 10.5" /></svg>
+          Building polished, resilient web experiences
+        </div>
+        <h1>
+          Full Stack Developer crafting <span>product-led digital experiences</span>
+        </h1>
+        <p>
+          I help fast-moving teams launch human-centered platforms that scale. From design systems to distributed services,
+          I translate bold ideas into products that feel effortless.
+        </p>
+        <div class="hero-actions">
+          <a class="primary" href="#projects">See Selected Work</a>
+          <a class="pill" href="https://cal.com/" target="_blank" rel="noreferrer">Book a Strategy Call</a>
+        </div>
+        <div class="badges">
+          <div class="badge">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 6v6l4 2" /></svg>
+            8+ years shipping products
+          </div>
+          <div class="badge">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M16.5 7.5l4-4m0 0H15m5.5 0v5.5M7.5 16.5l-4 4m0 0H9m-5.5 0V15" /></svg>
+            Systems thinking meets pixel-level finesse
+          </div>
+        </div>
+      </div>
+      <div class="hero-visual" aria-hidden="true">
+        <div class="orbit">
+          <div class="code-card">
+            <div class="top-bar">
+              <div class="traffic"><span></span><span></span><span></span></div>
+              <span>next.config.mjs</span>
+            </div>
+            <span class="snippet-line">import { defineConfig } from "next";</span>
+            <span class="snippet-line">export default defineConfig({</span>
+            <span class="snippet-line">  edgeRuntime: true,</span>
+            <span class="snippet-line">  experimental: { serverActions: true },</span>
+            <span class="snippet-line">  async headers() { /* crafted DX */ }</span>
+            <span class="snippet-line">});</span>
+          </div>
+        </div>
+        <div class="scroll-cue">Scroll<span></span></div>
+      </div>
+    </section>
+
+    <section id="about">
+      <h2 class="section-title">Designing with empathy, engineering with intent</h2>
+      <p class="section-lead">
+        I thrive where product strategy, design systems, and platform architecture intersect. My process blends discovery workshops,
+        rapid prototyping, and robust engineering practices to ensure every launch is both delightful and durable.
+      </p>
+      <div class="metrics">
+        <div class="metric">
+          <strong>24</strong>
+          <span>Products launched across SaaS, fintech, and e-commerce</span>
+        </div>
+        <div class="metric">
+          <strong>3x</strong>
+          <span>Average increase in activation through outcome-driven UX</span>
+        </div>
+        <div class="metric">
+          <strong>98%</strong>
+          <span>Stakeholder satisfaction from collaborative delivery models</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="skills" class="elevated">
+      <h2 class="section-title">Full-stack toolkit</h2>
+      <p class="section-lead">
+        End-to-end ownership from discovery to deployment, pairing modern front-end craft with cloud-native architecture, observability,
+        and continuous delivery excellence.
+      </p>
+      <div class="skills-grid">
+        <div class="skill-card">
+          <h3>Product Engineering</h3>
+          <div class="pill-list">
+            <span>Design Systems</span>
+            <span>Rapid Experiments</span>
+            <span>DX Optimization</span>
+          </div>
+        </div>
+        <div class="skill-card">
+          <h3>Front-end</h3>
+          <div class="pill-list">
+            <span>TypeScript</span>
+            <span>Next.js</span>
+            <span>React 18</span>
+            <span>Tailwind</span>
+            <span>Motion</span>
+          </div>
+        </div>
+        <div class="skill-card">
+          <h3>Back-end</h3>
+          <div class="pill-list">
+            <span>Node.js</span>
+            <span>GraphQL</span>
+            <span>PostgreSQL</span>
+            <span>Prisma</span>
+            <span>tRPC</span>
+          </div>
+        </div>
+        <div class="skill-card">
+          <h3>Infrastructure</h3>
+          <div class="pill-list">
+            <span>AWS</span>
+            <span>Serverless</span>
+            <span>Terraform</span>
+            <span>CI/CD</span>
+            <span>Observability</span>
+          </div>
+        </div>
+        <div class="skill-card">
+          <h3>Collaboration</h3>
+          <div class="pill-list">
+            <span>Discovery Sprints</span>
+            <span>Tech Leadership</span>
+            <span>Stakeholder Facilitation</span>
+          </div>
+        </div>
+        <div class="skill-card">
+          <h3>Practices</h3>
+          <div class="pill-list">
+            <span>Domain Modeling</span>
+            <span>TDD</span>
+            <span>Inclusive UX</span>
+            <span>Accessibility</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects">
+      <h2 class="section-title">Selected work</h2>
+      <p class="section-lead">
+        A sampling of product narratives showing how strategy, craft, and systems thinking converge to deliver measurable impact.
+      </p>
+      <div class="project-grid">
+        <article class="project-card">
+          <h3>Stratus Analytics Platform</h3>
+          <div class="project-meta">Enterprise SaaS · 2024</div>
+          <p class="tagline">
+            Architected a modular data intelligence suite enabling Fortune 100 teams to iterate on insights in hours, not weeks.
+          </p>
+          <ul>
+            <li>Led cross-functional delivery from discovery to launch, orchestrating design systems and engineering pods.</li>
+            <li>Implemented event-driven microservices with Kafka and GraphQL federation, scaling to 6M daily events.</li>
+          </ul>
+          <div class="project-links">
+            <a href="https://dribbble.com" target="_blank" rel="noreferrer">Case study</a>
+            <a href="https://github.com" target="_blank" rel="noreferrer">View code</a>
+          </div>
+        </article>
+        <article class="project-card">
+          <h3>Nova Commerce Experience</h3>
+          <div class="project-meta">Headless Retail · 2023</div>
+          <p class="tagline">
+            Crafted an immersive shopping flow with 18% uplift in conversion through personalized storytelling and predictive caching.
+          </p>
+          <ul>
+            <li>Deployed Next.js 14 with edge rendering and streaming to deliver <200ms first byte globally.</li>
+            <li>Integrated product discovery ML recommendations, boosting AOV by 23% in three months.</li>
+          </ul>
+          <div class="project-links">
+            <a href="https://behance.net" target="_blank" rel="noreferrer">Experience tour</a>
+            <a href="https://github.com" target="_blank" rel="noreferrer">Architecture notes</a>
+          </div>
+        </article>
+        <article class="project-card">
+          <h3>Pulse Collaboration Suite</h3>
+          <div class="project-meta">Productivity · 2022</div>
+          <p class="tagline">
+            Transformed a legacy platform into a realtime collaboration hub, unlocking enterprise-wide adoption in eight weeks.
+          </p>
+          <ul>
+            <li>Designed composable UI primitives, enabling teams to ship new workflows 4× faster.</li>
+            <li>Implemented CRDT-based synchronization with sub-50ms latency for distributed teams.</li>
+          </ul>
+          <div class="project-links">
+            <a href="https://medium.com" target="_blank" rel="noreferrer">Read the story</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="experience" class="elevated">
+      <h2 class="section-title">Experience at a glance</h2>
+      <p class="section-lead">
+        Partnering with high-growth startups and future-forward enterprises, I steer product delivery towards outcomes that matter while
+        mentoring multi-disciplinary teams to operate with confidence.
+      </p>
+      <div class="experience-timeline">
+        <article class="experience-card">
+          <h3>Principal Full Stack Engineer · Lumina Labs</h3>
+          <p>2021 — Present · Remote</p>
+          <ul>
+            <li>Orchestrated evolution of monolith into modular, event-driven architecture powering 20+ product squads.</li>
+            <li>Introduced platform design system, reducing UI defects by 42% and accelerating launch cycles.</li>
+            <li>Mentored engineers and designers through outcome-driven discovery and delivery rituals.</li>
+          </ul>
+        </article>
+        <article class="experience-card">
+          <h3>Senior Product Engineer · Atlas Cloud</h3>
+          <p>2018 — 2021 · San Francisco</p>
+          <ul>
+            <li>Shipped multi-tenant customer intelligence suite serving 50K daily active operators.</li>
+            <li>Implemented continuous experimentation platform with automated learnings pipeline, driving 12% uplift.</li>
+            <li>Championed accessibility-first culture, achieving WCAG 2.1 AA compliance within two quarters.</li>
+          </ul>
+        </article>
+        <article class="experience-card">
+          <h3>Full Stack Consultant · Freelance</h3>
+          <p>2015 — 2018 · Global</p>
+          <ul>
+            <li>Partnered with early-stage founders to design, validate, and ship MVPs across fintech and edtech.</li>
+            <li>Built cloud-native infrastructure blueprints adopted across three venture portfolios.</li>
+            <li>Delivered workshops on modern JavaScript, inclusive design, and DevOps culture.</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section id="testimonials">
+      <h2 class="section-title">Trusted by product leaders</h2>
+      <p class="section-lead">
+        "Alex balances deep technical vision with product intuition. Their ability to listen, co-create, and execute makes them the type
+        of partner you want in every mission-critical launch."
+      </p>
+      <div class="testimonials">
+        <article class="quote-card">
+          <p>
+            “Alex seamlessly translates strategic objectives into elegant engineering systems. Our cross-functional teams operate with
+            new clarity thanks to their facilitation and technical leadership.”
+          </p>
+          <div class="cite">
+            <span>Naomi Ito · VP Product, Stratus</span>
+            <span>Partner since 2022</span>
+          </div>
+        </article>
+        <article class="quote-card">
+          <p>
+            “From experimentation frameworks to delightful UI, Alex continually shipped value that elevated our brand as well as our
+            revenue. Their mentorship reshaped how our squads operate.”
+          </p>
+          <div class="cite">
+            <span>David Singh · CTO, Nova Labs</span>
+            <span>Partner since 2020</span>
+          </div>
+        </article>
+        <article class="quote-card">
+          <p>
+            “Our legacy modernization felt impossible until Alex mapped it out. They align stakeholders, articulate trade-offs, and lead
+            teams to ship outcomes on schedule.”
+          </p>
+          <div class="cite">
+            <span>Priya Raman · COO, Pulse</span>
+            <span>Partner since 2019</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="contact" class="elevated">
+      <h2 class="section-title">Let’s build what’s next</h2>
+      <p class="section-lead">
+        Whether you need a platform audit, a product partner, or full-stack leadership to unlock your roadmap, I’m ready to collaborate.
+      </p>
+      <div class="contact-grid">
+        <div class="contact-card">
+          <h3>Ways to connect</h3>
+          <p class="tagline">
+            Prefer async updates or live working sessions? Let’s co-design an engagement model that fits your team’s rhythm.
+          </p>
+          <div class="contact-links">
+            <a href="mailto:alex@craftedapps.dev">alex@craftedapps.dev</a>
+            <a href="https://www.linkedin.com" target="_blank" rel="noreferrer">LinkedIn</a>
+            <a href="https://github.com" target="_blank" rel="noreferrer">GitHub</a>
+            <a href="https://twitter.com" target="_blank" rel="noreferrer">X / Twitter</a>
+          </div>
+        </div>
+        <form action="https://formspree.io/f/example" method="POST">
+          <label for="name">Name</label>
+          <input id="name" name="name" type="text" placeholder="Your name" required />
+          <label for="email">Email</label>
+          <input id="email" name="email" type="email" placeholder="you@company.com" required />
+          <label for="message">Project details</label>
+          <textarea id="message" name="message" placeholder="Tell me about your next big idea" required></textarea>
+          <button type="submit">Share project vision</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span>© <span id="year"></span> Alex Morgan. Crafted with purpose.</span>
+    <div class="socials" aria-label="Social links">
+      <a href="https://github.com" target="_blank" rel="noreferrer" aria-label="GitHub">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 24 24" width="18" height="18"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.67c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.1-1.47-1.1-1.47-.9-.62.07-.6.07-.6 1 .07 1.52 1.05 1.52 1.05.89 1.52 2.34 1.08 2.9.82.09-.64.35-1.08.63-1.33-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.57 9.57 0 0 1 5 0c1.9-1.3 2.74-1.02 2.74-1.02.55 1.38.2 2.4.1 2.65.64.7 1.02 1.6 1.02 2.68 0 3.84-2.33 4.68-4.56 4.93.36.31.68.92.68 1.86v2.75c0 .27.18.58.69.48A10 10 0 0 0 12 2Z" /></svg>
+      </a>
+      <a href="https://www.linkedin.com" target="_blank" rel="noreferrer" aria-label="LinkedIn">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 24 24" width="18" height="18"><path d="M20.45 20.45h-3.55v-5.4c0-1.29-.02-2.94-1.79-2.94-1.8 0-2.08 1.4-2.08 2.84v5.5H9.49V9h3.41v1.56h.05c.47-.9 1.6-1.85 3.29-1.85 3.52 0 4.17 2.32 4.17 5.34v6.4h.04ZM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.78C.8 0 0 .8 0 1.78v20.44C0 23.2.8 24 1.78 24h20.44c.98 0 1.78-.8 1.78-1.78V1.78C24 .8 23.2 0 22.22 0Z" /></svg>
+      </a>
+      <a href="https://dribbble.com" target="_blank" rel="noreferrer" aria-label="Dribbble">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 24 24" width="18" height="18"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm6.68 5.85c1.01 1.37 1.6 3.06 1.56 4.89-2.24-.38-4.13-.4-5.74-.17-.2-.51-.4-1-.63-1.52 2.45-.98 3.87-2.24 4.81-3.2ZM12 3.6c1.73 0 3.33.6 4.59 1.6-.77.98-2.04 2.07-4.26 2.96-1.04-1.92-2.1-3.45-2.96-4.55A8.38 8.38 0 0 1 12 3.6ZM8.1 4.58c.8.93 1.95 2.52 3.06 4.65-2.74.8-5.11.78-6.63.6A8.37 8.37 0 0 1 8.1 4.58Zm-3.47 7.66c.27.01.6.03.95.03 1.77 0 4.17-.17 6.73-.97.21.45.41.9.6 1.36-2.76.86-4.9 2.45-6.3 4.64a8.37 8.37 0 0 1-1.98-5.06Zm3.41 6.05c1.22-1.95 3.12-3.26 5.56-3.86.75 1.97 1.3 4.07 1.58 6.27a8.4 8.4 0 0 1-7.14-2.4Zm8.7 1.72c-.25-1.8-.7-3.5-1.28-5.04 1.4-.18 3.03-.14 4.93.2a8.36 8.36 0 0 1-3.65 4.84Z" /></svg>
+      </a>
+    </div>
+  </footer>
+
+  <script>
+    const sections = document.querySelectorAll("section");
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+          }
+        });
+      },
+      { threshold: 0.18 }
+    );
+
+    sections.forEach((section) => {
+      observer.observe(section);
+    });
+
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
